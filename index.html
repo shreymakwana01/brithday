@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Birthday Surprise</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            background: #030308;
+            color: white;
+            font-family: "Courier New", monospace;
+            overflow: hidden;
+        }
+
+
+        /* =========================
+           BACKGROUND
+        ========================== */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            z-index: -10;
+
+            background:
+                radial-gradient(circle at 20% 30%,
+                    rgba(236, 72, 153, .18),
+                    transparent 25%),
+                radial-gradient(circle at 80% 70%,
+                    rgba(139, 92, 246, .18),
+                    transparent 25%),
+                #030308;
+        }
+
+
+        /* =========================
+           SCANLINES
+        ========================== */
+
+        .scanlines {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            pointer-events: none;
+
+            background:
+                repeating-linear-gradient(0deg,
+                    transparent,
+                    transparent 3px,
+                    rgba(255, 255, 255, .015) 4px);
+        }
+
+
+        /* =========================
+           MAIN
+        ========================== */
+
+        .screen {
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 20px;
+        }
+
+
+        .terminal {
+            width: min(850px, 95vw);
+
+            padding: 45px;
+
+            border:
+                1px solid rgba(236, 72, 153, .35);
+
+            border-radius: 25px;
+
+            background:
+                rgba(10, 5, 18, .78);
+
+            backdrop-filter: blur(20px);
+
+            box-shadow:
+                0 0 50px rgba(236, 72, 153, .12);
+
+            animation:
+                terminalIn 1.2s ease;
+        }
+
+        @keyframes terminalIn {
+
+            from {
+                opacity: 0;
+                transform:
+                    translateY(40px) scale(.95);
+            }
+
+            to {
+                opacity: 1;
+                transform:
+                    translateY(0) scale(1);
+            }
+        }
+
+
+        /* =========================
+           TERMINAL TOP
+        ========================== */
+
+        .terminal-top {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 30px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #555;
+        }
+
+
+        .terminal-line {
+            color: #aaa;
+            font-size: 15px;
+            line-height: 2;
+        }
+
+        .pink {
+            color: #f472b6;
+        }
+
+        .purple {
+            color: #c084fc;
+        }
+
+        .green {
+            color: #86efac;
+        }
+
+
+        /* =========================
+           FOUND
+        ========================== */
+
+        .found {
+            margin-top: 30px;
+
+            text-align: center;
+
+            opacity: 0;
+
+            animation:
+                foundIn 1s ease 3.8s forwards;
+        }
+
+        @keyframes foundIn {
+
+            from {
+                opacity: 0;
+                transform: scale(.7);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+
+        .found-text {
+            font-size:
+                clamp(35px, 8vw, 80px);
+
+            font-weight: 900;
+
+            color: white;
+
+            text-shadow:
+                0 0 15px #ec4899,
+                0 0 40px #ec4899,
+                0 0 80px #8b5cf6;
+
+            animation:
+                foundGlow 2s infinite alternate;
+        }
+
+        @keyframes foundGlow {
+
+            from {
+                text-shadow:
+                    0 0 15px #ec4899;
+            }
+
+            to {
+                text-shadow:
+                    0 0 35px #ec4899,
+                    0 0 80px #8b5cf6;
+            }
+        }
+
+
+
+
+        /* =========================
+           START BUTTON
+        ========================== */
+
+        .start-btn {
+
+            display: inline-block;
+
+            margin-top: 35px;
+
+            padding:
+                15px 30px;
+
+            border:
+                1px solid #ec4899;
+
+            border-radius: 50px;
+
+            color: white;
+
+            background:
+                rgba(236, 72, 153, .1);
+
+            font-family:
+                "Courier New",
+                monospace;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            opacity: 0;
+
+            animation:
+                foundIn 1s ease 4.8s forwards;
+
+            transition: .3s;
+        }
+
+        .start-btn:hover {
+
+            transform:
+                scale(1.08);
+
+            background:
+                linear-gradient(90deg,
+                    #ec4899,
+                    #8b5cf6);
+
+            box-shadow:
+                0 0 30px #ec4899;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        @media(max-width:600px) {
+
+            .terminal {
+                padding: 25px;
+            }
+
+            .terminal-line {
+                font-size: 12px;
+            }
+
+            .photo-area img {
+                width: 110px;
+                height: 110px;
+            }
+
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <div class="background"></div>
+
+    <div class="scanlines"></div>
+
+
+    <section class="screen">
+
+        <div class="terminal">
+
+            <div class="terminal-top">
+
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+
+            </div>
+
+
+            <div id="terminalText"></div>
+
+
+            <div class="found">
+
+                <div class="found-text">
+                    DEAR BEST FRIEND BINA ❤️
+                </div>
+
+            </div>
+
+
+
+            <button class="start-btn" onclick="startMission()">
+                [ START THE SURPRISE → ]
+            </button>
+
+        </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <script>
+
+        const lines = [
+
+            "> Initializing Birthday.exe...",
+
+            "> Loading friendship database...",
+
+            "> Searching for someone special...",
+
+            "> Scanning memories...",
+
+            "> Checking happiness level...",
+
+            "> 100% AWESOME DETECTED",
+
+            "> Searching name: BINAL",
+
+            "> Result found..."
+
+        ];
+
+        const container =
+            document.getElementById(
+                "terminalText"
+            );
+
+        let lineIndex = 0;
+
+
+        function showLine() {
+
+            if (
+                lineIndex <
+                lines.length
+            ) {
+
+                const line =
+                    document.createElement("div");
+
+                line.className =
+                    "terminal-line";
+
+                line.innerHTML =
+                    lines[lineIndex];
+
+                container.appendChild(line);
+
+                lineIndex++;
+
+                setTimeout(
+                    showLine,
+                    450
+                );
+
+            }
+
+        }
+
+
+        showLine();
+
+
+
+        /* =========================
+           START MISSION
+        ========================= */
+
+        function startMission() {
+
+            const emojis = [
+                "🎉",
+                "🎊",
+                "🥳",
+                "✨"
+            ];
+
+
+            for (
+                let i = 0;
+                i < 50;
+                i++
+            ) {
+
+                setTimeout(() => {
+
+                    const e =
+                        document.createElement("div");
+
+                    e.innerHTML =
+                        emojis[
+                        Math.floor(
+                            Math.random() *
+                            emojis.length
+                        )
+                        ];
+
+                    e.style.position =
+                        "fixed";
+
+                    e.style.left =
+                        Math.random() * 100 + "vw";
+
+                    e.style.top =
+                        "-40px";
+
+                    e.style.fontSize =
+                        20 +
+                        Math.random() * 25 +
+                        "px";
+
+                    e.style.zIndex =
+                        "9999";
+
+                    document.body.appendChild(e);
+
+
+                    e.animate(
+
+                        [
+
+                            {
+                                transform:
+                                    "translateY(0) rotate(0deg)",
+                                opacity: 1
+                            },
+
+                            {
+                                transform:
+                                    "translateY(110vh) rotate(720deg)",
+                                opacity: 0
+                            }
+
+                        ],
+
+                        {
+
+                            duration:
+                                2200 +
+                                Math.random() * 1800,
+
+                            easing:
+                                "ease-out"
+
+                        }
+
+                    ).onfinish =
+                        () => e.remove();
+
+                }, i * 25);
+
+            }
+
+
+            document.body.style.transition =
+                "opacity .8s";
+
+            document.body.style.opacity =
+                "0";
+
+
+            setTimeout(() => {
+
+                window.location.href =
+                    "surprise.html";
+
+            }, 800);
+        }
+
+
+    </script>
+
+</body>
+
+</html>
